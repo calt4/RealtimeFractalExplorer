@@ -184,6 +184,9 @@ class Camera:
         if keys[K_s]: move_dir -= self.R[:,2]
         if keys[K_d]: move_dir += self.R[:,0]
         if keys[K_a]: move_dir -= self.R[:,0]
+        if keys[K_SPACE]: move_dir += self.R[:,1]
+        if keys[K_LSHIFT]: move_dir -= self.R[:,1]
+            
         if np.linalg.norm(move_dir) > 0:
             move_dir /= np.linalg.norm(move_dir)
 
@@ -241,7 +244,7 @@ def main():
         pygame.display.set_caption(
             f"Mandelbulb  |  Zoom: 10^{cam.zoom_level:.1f}"
             f"  |  Speed: {cam.base_speed:.1f}"
-            f"  |  [WASD] move [R] reset  [Shift] fast"
+            f"  |  [A] left [D] right [W] in [S] out [SPACE] up [L-SHIFT] down [R] reset  [Shift] fast"
         )
 
 
